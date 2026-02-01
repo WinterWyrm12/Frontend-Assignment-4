@@ -1,10 +1,10 @@
 import './App.css';
-import { useState } from 'react';
 import Header from './components/Header';
 import ProductCard from './components/ProductCard';
 import Hero from './components/Hero';
 import Footer from './components/Footer';
 import CartItem from './components/CartItem';
+import {useEffect, useState} from 'react';
 
 // Pages
 import HomePage from './pages/HomePage';
@@ -12,54 +12,73 @@ import CartPage from './pages/CartPage';
 import ProductsPage from './pages/ProductsPage';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import ProductDetailPage from './pages/ProductDetailPage';
+import { use } from 'react';
+
+const defaultProducts = [
+  { 
+    id: 1, 
+    name: "Apple", 
+    price: 1.99, 
+    image: "https://placehold.co/600x400",
+    description: "Not the phone, but just as good."
+  },
+  { 
+    id: 2, 
+    name: "Banana", 
+    price: 2.99, 
+    image: "https://placehold.co/600x400",
+    description: "Singular golden banana."
+  },
+  { 
+    id: 3, 
+    name: "Pineapple", 
+    price: 9.99, 
+    image: "https://placehold.co/600x400",
+    description: "Spikey, acidic, snack."
+  },
+  { 
+    id: 4, 
+    name: "Blueberries", 
+    price: 8.99, 
+    image: "https://placehold.co/600x400",
+    description: "3 small blueberries."
+  },
+  { 
+    id: 5, 
+    name: "Dragonfruit", 
+    price: 78.99, 
+    image: "https://placehold.co/600x400",
+    description: "The most legendary fruit in the universe."
+  },
+  { 
+    id: 6, 
+    name: "Peach", 
+    price: 1.69, 
+    image: "https://placehold.co/600x400",
+    description: "The sweetest peach from the heart of the Earth."
+  }
+]
 
 function App() {
+  const [products, setProducts] = useState(() => {
+    const savedProducts = localStorage.getItem('products');
+    return savedProducts ? JSON.parse(savedProducts) : defaultProducts
+  });
 
-  // Products
-  const products = [
-    { 
-      id: 1, 
-      name: "Apple", 
-      price: 1.99, 
-      image: "https://placehold.co/600x400",
-      description: "Not the phone, but just as good."
-    },
-    { 
-      id: 2, 
-      name: "Banana", 
-      price: 2.99, 
-      image: "https://placehold.co/600x400",
-      description: "Singular golden banana."
-    },
-    { 
-      id: 3, 
-      name: "Pineapple", 
-      price: 9.99, 
-      image: "https://placehold.co/600x400",
-      description: "Spikey, acidic, snack."
-    },
-    { 
-      id: 4, 
-      name: "Blueberries", 
-      price: 8.99, 
-      image: "https://placehold.co/600x400",
-      description: "3 small blueberries."
-    },
-    { 
-      id: 5, 
-      name: "Dragonfruit", 
-      price: 78.99, 
-      image: "https://placehold.co/600x400",
-      description: "The most legendary fruit in the universe."
-    },
-    { 
-      id: 6, 
-      name: "Peach", 
-      price: 1.69, 
-      image: "https://placehold.co/600x400",
-      description: "The sweetest peach from the heart of the Earth."
-    }
-  ];
+  useEffect(() => {
+    localStorage.setItem("products", JSON.stringify(products)); 
+  }, [products]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("products",JSON.stringify(products)); }
+      catch {
+        console.warn('Could not save cart to localStorage:', error);
+      }
+      [products]
+    });
+
+  
 
   //cart
   //Add to Cart

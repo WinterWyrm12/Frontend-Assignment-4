@@ -5,7 +5,7 @@ function ProductCard({product, addToCart, onDeleteProduct, showDeleteButton}){
     return (
         <>
             <Link to={`/product/${product.id}`} style={{ textDecoration: 'none', color: 'inherit'}}>
-                <p className='product-content'>{product}</p>
+                <p className='product-content'>{product.name}</p>
             </Link>
 
             <div className="product-card">

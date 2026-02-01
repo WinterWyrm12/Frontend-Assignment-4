@@ -20,8 +20,9 @@
 
 .nav-menu {
     display: flex;
-    gap: 30px;
+    gap: 20px;
     height: 50%;
+    width: 100%;
 }
 
 .nav-link {
