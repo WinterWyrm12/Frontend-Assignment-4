@@ -9,8 +9,7 @@ function Header({cartCount}) {
         <nav className="nav-menu">
           <a href="#" className="nav-link">Home</a>
           <a href="#" className="nav-link">Products</a>
-          <a href="#" className="nav-link">About</a>
-          <a href="#" className="nav-link">Contact</a>
+          <a href="#" className="nav-link">Cart</a>
           <div className="cart">
             <span className="cart-count">🛒 {cartCount}</span>
           </div>

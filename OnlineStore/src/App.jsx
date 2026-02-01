@@ -6,15 +6,12 @@ import Hero from './components/Hero';
 import Footer from './components/Footer';
 import CartItem from './components/CartItem';
 
-
-/* for list of items in cart
- <h2>Cart Items:</h2>
-      <ul>
-          {cart.map((item, index) => (
-          <li key={index}>{item.name} - ${item.price}</li>
-          ))}
-        </ul>
- */
+// Pages
+import HomePage from './pages/HomePage';
+import CartPage from './pages/CartPage';
+import ProductsPage from './pages/ProductsPage';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import ProductDetailPage from './pages/ProductDetailPage';
 
 function App() {
 
@@ -80,49 +77,19 @@ function App() {
 
 
   return (
-    <div className="app">
-      <Header cartCount={cart.length} />
-      <Hero 
-        title="OnlineStore"
-        subtitle="The best produce in the market!"
-        call="Shop Now"
-      />
-      
-      <main className="main-content">
-        <h2>Featured Products</h2>
+    <BrowserRouter>
+      <div className = 'app'>
+        <Header />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/products" element={<ProductsPage products={products} addToCart={addToCart} />} />
+          <Route path="/product/:id" element={<ProductDetailPage products={products} addToCart={addToCart} />} />
+          <Route path="/cart" element={<CartPage products={cart} removeProduct={removeProduct} total={total} />} />
+        </Routes>
 
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-            addToCart={addToCart}
-          />
-        ))}
-
-        <h2>Your Cart:</h2>
-        <div className="cart-items">
-          {/* conditional for empty cart */}
-          {cart.length === 0 ? (
-            <p className="empty-text">Your cart is empty.</p>
-          ) : (
-            <>
-              {cart.map((product)=> (
-              <CartItem
-              key={product.id}
-              product={product}
-              onDeleteProduct={removeProduct}
-              />
-            ))}
-            {/* Total with decimals */}
-            <p className="total-text">Total: ${total.toFixed(2)}</p>
-            </>
-          )}
-          
-        </div>
-        
-      </main>
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </BrowserRouter>
   );
 }
 
